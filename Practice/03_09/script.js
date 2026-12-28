@@ -23,4 +23,18 @@ const backpack = {
     this.strapLength.left = lengthLeft;
     this.strapLength.right = lengthRight;
   },
+  renameBackpack: function (newName) {
+    this.name = newName + " Backpack";
+  },
+  addPockets: function (num) {
+    this.pocketNum += num;
+    console.log(this.pocketNum);
+  },
+  adjStrap: function (left, right = left) {
+    this.strapLength.left += left;
+    this.strapLength.right += right;
+    console.log(this.strapLength);
+  },
 };
+
+backpack.toggleLid(true);
