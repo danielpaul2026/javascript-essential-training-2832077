@@ -31,6 +31,13 @@ class Site {
       upperY,
     };
   }
+  changeSiteId(newId) {
+    this.siteId = newId;
+  }
+  changeBounds(xLen, yLen = xLen) {
+    this.bounds.upperX = xLen;
+    this.bounds.upperY = yLen;
+  }
 }
 
 class Intersection {
@@ -41,6 +48,13 @@ class Intersection {
       x: xCoord,
       y: yCoord,
     };
+  }
+  changeName(newName) {
+    this.name = newName;
+  }
+  setCoords(x, y) {
+    this.coords.x = x;
+    this.coords.y = y;
   }
 }
 
@@ -56,15 +70,27 @@ class Segment {
     this.id = id;
     this.name = name;
     this.points = {
-      one: intersectionOne,
-      two: intersectionTwo,
+      p1: intersectionOne,
+      p2: intersectionTwo,
     };
     this.bidirectional = bidirectional;
     this.fixedTime = fixedTime;
   }
+  setName(point1, point2) {
+    this.name = point1 + "<->" + point2;
+  }
+  toggleBidirectional() {
+    this.bidirectional = !this.bidirectional;
+  }
+  changeFixedTime(newTime) {
+    this.fixedTime = newTime;
+  }
+  adjFixedTime(seconds) {
+    this.fixedTime += seconds;
+  }
 }
 
-class Location extends Intersection {
+class ProductBin extends Intersection {
   constructor(
     id,
     name,
@@ -84,5 +110,18 @@ class Location extends Intersection {
       w: width,
       d: depth,
     };
+  }
+  changeOffset(newOffset) {
+    this.offset = newOffset;
+  }
+  adjOffset(inchs) {
+    this.offset += inchs;
+  }
+  changeDirection(newDir) {
+    this.direction = newDir;
+  }
+  changeDims(w, d = w) {
+    this.dims.w = w;
+    this.dims.d = d;
   }
 }
